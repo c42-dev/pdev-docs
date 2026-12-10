@@ -8958,7 +8958,7 @@
       },
       "CreateExternalWithdrawalInput": {
         "type": "object",
-        "description": "Dados para criar um saque via PIX. Informe **exatamente um** entre `amount` (valor bruto debitado do saldo) **ou** `netAmount` (valor líquido que o destinatário deve receber).",
+        "description": "Dados para criar um saque via PIX. Informe em `netAmount` o valor líquido que o destinatário deve receber; a taxa é somada a ele e o total é debitado do saldo.",
         "properties": {
           "projectId": {
             "type": "string",
@@ -8966,16 +8966,10 @@
             "description": "ID do projeto ao qual o saque pertence. Se não informado e a conta tiver um único projeto, o saque herda esse projeto; com mais de um projeto, o saque fica sem projeto — mesmo comportamento da criação de cobrança PIX.",
             "example": "3c90c3cc-0d44-4b50-8888-8dd25736052a"
           },
-          "amount": {
-            "type": "number",
-            "minimum": 1,
-            "description": "Valor **bruto** em BRL debitado do saldo. O destinatário recebe `amount - feeAmount`. Mínimo R$ 1,00. Informe `amount` OU `netAmount` — nunca os dois.",
-            "example": 150.75
-          },
           "netAmount": {
             "type": "number",
             "minimum": 1,
-            "description": "Valor **líquido** em BRL que o destinatário deve receber. A API calcula o gross necessário (`gross = netAmount + feeAmount`) e debita esse total do saldo. Mínimo R$ 1,00. Informe `amount` OU `netAmount` — nunca os dois.",
+            "description": "Valor **líquido** em BRL que o destinatário deve receber. A API soma a taxa e debita o total do saldo (`netAmount + feeAmount`). Mínimo R$ 1,00.",
             "example": 150.0
           },
           "pixKey": {
@@ -9013,6 +9007,7 @@
           }
         },
         "required": [
+          "netAmount",
           "pixKey",
           "pixKeyType",
           "holderName",

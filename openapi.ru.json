@@ -9820,7 +9820,7 @@
       },
       "CreateExternalWithdrawalInput": {
         "type": "object",
-        "description": "Данные для создания вывода средств через PIX. Укажите **ровно одно** из полей: `amount` (валовая сумма, списываемая с баланса) **или** `netAmount` (чистая сумма, которую должен получить получатель).",
+        "description": "Данные для создания вывода средств через PIX. Укажите в `netAmount` чистую сумму, которую должен получить получатель; комиссия прибавляется к ней, и итог списывается с баланса.",
         "properties": {
           "projectId": {
             "type": "string",
@@ -9828,16 +9828,10 @@
             "format": "uuid",
             "example": "3c90c3cc-0d44-4b50-8888-8dd25736052a"
           },
-          "amount": {
-            "type": "number",
-            "minimum": 1,
-            "description": "**Валовая** сумма в BRL, списываемая с баланса. Получатель получает `amount - feeAmount`. Минимум R$ 1,00. Укажите `amount` ИЛИ `netAmount` — никогда оба одновременно.",
-            "example": 150.75
-          },
           "netAmount": {
             "type": "number",
             "minimum": 1,
-            "description": "**Чистая** сумма в BRL, которую должен получить получатель. API вычисляет необходимую валовую сумму (`gross = netAmount + feeAmount`) и списывает её с баланса. Минимум R$ 1,00. Укажите `amount` ИЛИ `netAmount` — никогда оба одновременно.",
+            "description": "**Чистая** сумма в BRL, которую должен получить получатель. API прибавляет комиссию и списывает итог с баланса (`netAmount + feeAmount`). Минимум R$ 1,00.",
             "example": 150.0
           },
           "pixKey": {
@@ -9884,6 +9878,7 @@
           }
         },
         "required": [
+          "netAmount",
           "pixKey",
           "pixKeyType",
           "holderName",
